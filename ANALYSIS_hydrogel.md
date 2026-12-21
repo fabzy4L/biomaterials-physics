@@ -115,11 +115,6 @@ slows that about twelvefold.
 3. Flory–Rehner with the paper's swelling data (H3).
 4. Percolation with the CNT dimensions and I–V data.
 
-## Notes on the original notebooks
-
-`Tensile Data R.Rmd` line 121 squares the force for specimen 2C (`(C2$microN*10^-6)^2`), so the
-2C stress curve in that notebook is wrong; the other specimens divide force by area as intended.
-
 ## Declarations
 
 Analysis code and this write-up were prepared with Claude Code (Anthropic) as an assistant. The
