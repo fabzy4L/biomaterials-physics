@@ -39,3 +39,16 @@ def gel_front_depth(t: float, D: float, c_bath: float, c_sites: float) -> float:
     """Depth [m] of the crosslinked layer after t [s] in a CaCl2 bath of concentration c_bath,
     with c_sites of Ca2+ binding sites per volume of ink [mol/m^3], pseudo-steady front."""
     raise NotImplementedError
+
+
+# CNT units (STUDY.md C1-C2)
+def order_parameter(a: float) -> float:
+    """<P2(cos theta)> for a rod with orientation energy U = -a kT cos^2(theta), Boltzmann-averaged
+    over all directions."""
+    raise NotImplementedError
+
+
+def excluded_volume(L: float, D: float) -> float:
+    """Orientation-averaged excluded volume [same units cubed] of two spherocylinders, cylinder
+    length L and diameter D, randomly oriented."""
+    raise NotImplementedError

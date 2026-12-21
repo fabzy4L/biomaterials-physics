@@ -25,4 +25,10 @@ FILES = {
     "tensile_2B.csv": "Tensile/2B.csv",
     "tensile_2C.csv": "Tensile/2C.csv",
     "hydrogel_IV.xlsx": "Book1_Hydrogel_I-V.xlsx",
+    "tensile_mts_1_A.xlsx": "Tensile/Fabzy Sol_Gel/Sol Gel 1_A.xlsx",
+    "tensile_mts_1_B.xlsx": "Tensile/Fabzy Sol_Gel/Sol Gel 1_B.xlsx",
+    "tensile_mts_1_C.xlsx": "Tensile/Fabzy Sol_Gel/Sol Gel 1_C.xlsx",
+    "tensile_mts_2_A.xlsx": "Tensile/Fabzy Sol_Gel/Sol Gel 2_A.xlsx",
+    "tensile_mts_2_B.xlsx": "Tensile/Fabzy Sol_Gel/Sol Gel 2_B.xlsx",
+    "tensile_mts_2_C.xlsx": "Tensile/Fabzy Sol_Gel/Sol Gel 2_C.xlsx",
 }

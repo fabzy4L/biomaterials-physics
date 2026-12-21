@@ -78,3 +78,18 @@ def test_b2_limits():
 
 def test_b3_gel_front():
     assert call(study.gel_front_depth, 300.0, 1e-9, 420.0, 100.0) == pytest.approx(1.587e-3, rel=1e-3)
+
+
+# C1-C2 (CNT)
+def test_c1_isotropic_and_limits():
+    assert call(study.order_parameter, 0.0) == pytest.approx(0.0, abs=1e-9)
+    assert call(study.order_parameter, 1.0) == pytest.approx(0.14385, rel=1e-3)
+    assert call(study.order_parameter, 50.0) == pytest.approx(0.96968, rel=1e-3)
+    assert call(study.order_parameter, -50.0) == pytest.approx(-0.485, rel=1e-3)
+
+
+def test_c2_excluded_volume():
+    import math
+
+    assert call(study.excluded_volume, 0.0, 1.0) == pytest.approx(4 * math.pi / 3, rel=1e-9)
+    assert call(study.excluded_volume, 33.0, 1.0) == pytest.approx(1922.13, rel=1e-4)

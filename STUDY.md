@@ -15,6 +15,9 @@ The data is mine, so every unit ends by turning the result on my own measurement
   stress. Show G = νkT. Then why the phantom model gives (1 − 2/f)νkT.
 - Code: `neo_hookean_stress(G, stretch)`, nominal stress in uniaxial tension.
 - Check: G = 4 kPa, λ = 1.5 gives 4,222 Pa.
+- My data, tensile: fit my own neo-Hookean curve to the 2019 tensile runs (`tensile_mts_*.xlsx`,
+  strain from the gauge length in `docs/tensile_results.json`) and compare its G with the
+  small-strain modulus the analysis reports. Where does the gel leave neo-Hookean behaviour?
 - My data: the analysis gets 1.5–3.0 mol/m³ of chains (affine) from my rheology. If the gel is
   4 % alginate, how many chains is that per alginate molecule? Look up a molecular weight for
   medium-viscosity alginate and say what the number means.
@@ -76,7 +79,24 @@ The data is mine, so every unit ends by turning the result on my own measurement
 - My data: estimate c_sites for 7 % alginate from its guluronate content (look it up), and say
   whether 5 min in 420 mM CaCl₂ gels a 2 mm filament through.
 
+## C1 Rods in a field: the order parameter
+
+- Paper: a rod with energy U(θ) = −a·kT·cos²θ in a field. Write the orientational partition
+  function over the sphere, then ⟨P₂(cos θ)⟩ as a function of a. Find the small-a and large-a
+  limits by expansion.
+- Code: `order_parameter(a)`.
+- Check: 0 at a = 0, 0.1439 at a = 1, 0.9697 at a = 50, −0.485 at a = −50.
+- My data: take the a values from `ANALYSIS_cnt.md` for my 2020 generator. What order could it
+  have produced, for single tubes and for bundles?
+
+## C2 Excluded volume and the percolation threshold
+
+- Paper: Onsager's excluded volume of two spherocylinders, averaged over random orientations.
+  Why does the threshold density scale with 1/⟨V_ex⟩, and why φ_c ∝ D/L for slender rods?
+- Code: `excluded_volume(L, D)`.
+- Check: L = 0 gives a sphere of radius D; L/D = 33 gives 1,922 D³.
+- My data: compare φ_c for my measured aspect ratio with the 25 ppm in my gels.
+
 ## Later units
 
-Percolation (CNT network, I–V data), field alignment torque against kT, a regular-solution
-phase diagram, and a small molecular-dynamics code. Added as each project starts.
+A regular-solution phase diagram and a small molecular-dynamics code.

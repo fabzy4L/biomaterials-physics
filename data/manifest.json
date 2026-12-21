@@ -16,6 +16,12 @@
     "tensile_2A.csv": "cd5fd2bd1d1f7e1170efd12b4cb136fb65250b6aae3c503fb8c8d9958cfaeda1",
     "tensile_2B.csv": "5234f1db90877ddabc82b1c649af1992fae16455ab070c1558650afbd5ef47a2",
     "tensile_2C.csv": "6d356f325b90c6b324473d0a3076aea76469bd39b4b7312113dceba7e7a3ff3b",
-    "hydrogel_IV.xlsx": "f774324bd74f6766dd551b6f9b8d775537452fddf4d066c968457e58a56dffd0"
+    "hydrogel_IV.xlsx": "f774324bd74f6766dd551b6f9b8d775537452fddf4d066c968457e58a56dffd0",
+    "tensile_mts_1_A.xlsx": "bb246ffe76942479fffa253a30305f45196c180386c87f6c06df30763330c3f5",
+    "tensile_mts_1_B.xlsx": "3982dc91553cac3e677b0502800d76b70e53ecde6c50b17490db88d50dc2d294",
+    "tensile_mts_1_C.xlsx": "a59c4371202ff49320fd4cd288748a4f350acd895d4c31164e3176ec81af482c",
+    "tensile_mts_2_A.xlsx": "ca5535ce44299a1407e25a35772a08f72836aaf357d545499d74e8ecd0cef28c",
+    "tensile_mts_2_B.xlsx": "f2907474c927709c68632e16c35b4e92f772e7261a5a96fb0d53adeb4a0d6728",
+    "tensile_mts_2_C.xlsx": "101aa71322d07eb3edc3e295788f44b364ff9a8bea81e70a41251fd763012908"
   }
 }

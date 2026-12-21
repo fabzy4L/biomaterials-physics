@@ -28,6 +28,19 @@ measured E′(T)/E′(25 °C) with that, and compute the apparent energetic frac
 1 − T·∂ln E′/∂T at 25 °C, which is 0 for an ideal network and only means something between 0
 and 1. Specimen volumes come from my caliper measurements against the 30 × 8.7 × 2 mm mold.
 
+Tensile: MTS pull-to-failure exports for six specimens, three at one week and three at three
+weeks after 24 h crosslinking, at 1 mm/min (`scripts/tensile_analysis.py`,
+[results](docs/tensile_results.json)). The files hold displacement and force but no gauge length,
+so I take L₀ = displacement at maximum load ÷ the nominal strain at peak that the MTS software
+reported. Stress is force over the initial width × thickness, strain is displacement over L₀. The
+force signal has an offset and noise of about ±0.1 to 0.4 N against peak loads of 0.2 to 0.9 N, so
+I subtract the median of the first 100 points and apply a centred rolling median over 51 points.
+E is the least-squares slope (with intercept) of stress against strain from 0.02 to 0.08; the
+secant modulus is the slope between strain 0.05 and 0.10, the points the MTS method was set to
+use. G = E/3 for an incompressible gel, and chain density follows from G as above (25 °C assumed).
+I compare with the rheometer G′ of the Control group (3.78 kPa). The tensile specimens' additive
+is not recorded in the files.
+
 Storage stability: the ratio recorded for samples 1A–1C over 30 days at 25 °C and −4 °C. I fit
 first-order decay from day 7, when the 25 °C samples start to fall, and get an activation energy
 from the two mean rate constants (Arrhenius).
@@ -49,6 +62,37 @@ control's chain density, which fits the electrostatic CTAB–alginate interactio
 paper. The mesh size of 8–10 nm is far below the 241 µm pores seen by SEM, so the two describe
 different length scales: SEM sees the freeze-dried pore walls, rheology the polymer network
 inside them.
+
+### Tensile modulus
+
+| Specimen | Group | L₀ (mm) | UTS reported (kPa) | UTS recomputed (kPa) | E, 0.02–0.08 (kPa) | R² of fit | Secant 0.05–0.10 (kPa) |
+|---|---|---|---|---|---|---|---|
+| 1A | 1 week | 19.02 | 66 | 66.0 | 185 | 0.60 | 211 |
+| 1B | 1 week | 19.00 | 78.6 | 78.5 | 75 | 0.34 | 266 |
+| 1C | 1 week | 19.05 | 70.5 | 70.5 | 139 | 0.50 | 151 |
+| 2A | 3 weeks | 19.02 | 48.8 | 48.8 | 105 | 0.51 | 105 |
+| 2B | 3 weeks | 19.03 | 39.1 | 39.2 | 121 | 0.51 | 127 |
+| 2C | 3 weeks | 19.02 | 22.1 | 22.1 | 104 | 0.42 | 90 |
+
+The gauge length comes out at 19.02 mm (SD 0.01 mm over six specimens), the same for every
+specimen, which supports the method. Maximum load over the cross-section reproduces the reported
+tensile strength within 0.2 % for all six specimens when I use the width and thickness stored
+in the MTS file (3.8 × 3.34 mm for 2A, 3.46 × 2.97 mm for 2C).
+My 2020 notebook lists 3.6 × 3.05 mm for both; I use the file values here, since they reproduce
+the reported strengths.
+
+| Group | E (kPa, mean ± SD) | Secant (kPa) | G = E/3 (kPa) | ν affine (mol/m³) | ν phantom (mol/m³) | G / G′ rheometer |
+|---|---|---|---|---|---|---|
+| 1 week | 133 ± 55 | 209 ± 58 | 44 ± 18 | 17.9 ± 7.5 | 35.8 ± 14.9 | 11.8 ± 4.9 |
+| 3 weeks | 110 ± 10 | 107 ± 19 | 36.6 ± 3.3 | 14.8 ± 1.3 | 29.5 ± 2.6 | 9.7 ± 0.9 |
+
+Chain densities from the tensile modulus are 10 to 12 times those from the rheometer
+(1.5 mol/m³ affine for the Control group). The fits are poor: R² is 0.34 to 0.60 because the
+fit window of 0.02 to 0.08 strain spans only 0.4 to 1.5 mm of displacement, where the noise is
+comparable to the signal ([figure](docs/figures/tensile_stress_strain.png)). The one-week and
+three-week groups overlap given the spread (n = 3), so I do not read a trend into the means. The
+ratio to G′ is a ratio of a large-strain, low-rate measurement to a small-strain oscillatory one on
+gels that may differ in additive and age, and I report it without adjusting either number.
 
 ### Temperature: the gels are not entropic springs
 
@@ -106,11 +150,17 @@ slows that about twelvefold.
   the −4 °C samples may be partly frozen.
 - The quantity in the storage data is exported as "SR"; its exact definition should be checked
   against the original protocol.
-- Tensile curves are not used yet: they need the gauge length, which is not in the files.
+- Tensile: the gauge length is inferred from a rounded strain value (about 0.5 to 4 % uncertainty
+  per specimen); the force noise is of the order of the signal below 0.1 strain; zero point is the
+  median of the first 100 points, which assumes the specimen is unloaded there; n = 3 per group;
+  cross-sections for 2A and 2C taken from the MTS files; additive and
+  crosslinking details of the tensile specimens are not in the files.
 
 ## Next
 
-1. Tensile modulus once the gauge length is found (laptop task), for a third, independent ν.
+1. Tensile modulus is done above with an inferred gauge length (19.02 mm). Confirm it against the grip
+   separation recorded at the test, and repeat with a lower noise floor (larger load cell range or
+   slower rate) for a third, independent ν.
 2. A lag model for the 25 °C degradation (study unit H4).
 3. Flory–Rehner with the paper's swelling data (H3).
 4. Percolation with the CNT dimensions and I–V data.
