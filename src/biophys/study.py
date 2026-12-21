@@ -22,3 +22,20 @@ def flory_rehner_residual(phi: float, chi: float, nu: float, v1: float) -> float
 def swelling_phi(chi: float, nu: float, v1: float) -> float:
     """Equilibrium polymer volume fraction phi solving flory_rehner_residual = 0."""
     raise NotImplementedError
+
+
+# Bioink (STUDY.md B1-B3)
+def powerlaw_velocity(r: float, dP: float, K: float, n: float, R: float, L: float) -> float:
+    """Axial velocity [m/s] at radius r in steady power-law flow through a tube."""
+    raise NotImplementedError
+
+
+def flow_fraction_above_stress(tau_star: float, dP: float, K: float, n: float, R: float, L: float) -> float:
+    """Share of the volumetric flow that passes where the local shear stress exceeds tau_star."""
+    raise NotImplementedError
+
+
+def gel_front_depth(t: float, D: float, c_bath: float, c_sites: float) -> float:
+    """Depth [m] of the crosslinked layer after t [s] in a CaCl2 bath of concentration c_bath,
+    with c_sites of Ca2+ binding sites per volume of ink [mol/m^3], pseudo-steady front."""
+    raise NotImplementedError

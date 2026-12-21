@@ -49,6 +49,33 @@ The data is mine, so every unit ends by turning the result on my own measurement
 - Question: the −4 °C samples may be partly frozen. Does an Arrhenius line through a phase
   change mean anything?
 
+## B1 Power-law flow in the needle
+
+- Paper: force balance on a cylindrical shell gives τ(r) = r·ΔP/(2L) for any fluid. With
+  τ = K·γ̇ⁿ, integrate for u(r), then for Q. Show the profile flattens as n falls.
+- Code: `powerlaw_velocity(r, dP, K, n, R, L)`.
+- Check: Newtonian centreline speed is twice the mean; the profile integrates to
+  `bioink.flow_rate`.
+
+## B2 How much of the ink sees high stress
+
+- Paper: since τ grows linearly with r, cells near the wall see the most. Find the share of the
+  flow that passes through the region where τ > τ*.
+- Code: `flow_fraction_above_stress(tau_star, dP, K, n, R, L)`.
+- Check: Newtonian at τ* = τ_w/2 gives 0.5625; limits 1 and 0.
+- My data: at the BAB pressures, what share of a cell-laden ink would pass above 1 kPa? Read
+  Ouyang 2016 and Blaeser 2016 (in ANALYSIS_bioink.md) and say what that means for viability.
+
+## B3 Crosslinking front in the bath
+
+- Paper: Ca²⁺ diffuses into the filament and is bound as it goes. Set up the moving-boundary
+  problem and solve it in the pseudo-steady limit (bound sites much more than free Ca²⁺ in the
+  gelled layer). The front goes as √t.
+- Code: `gel_front_depth(t, D, c_bath, c_sites)`.
+- Check: D = 1e-9 m²/s, 420 mol/m³ bath, 100 mol/m³ sites, 5 min gives 1.59 mm.
+- My data: estimate c_sites for 7 % alginate from its guluronate content (look it up), and say
+  whether 5 min in 420 mM CaCl₂ gels a 2 mm filament through.
+
 ## Later units
 
 Percolation (CNT network, I–V data), field alignment torque against kT, a regular-solution

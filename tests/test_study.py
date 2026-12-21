@@ -35,3 +35,46 @@ def test_h3_more_crosslinks_less_swelling():
     loose = call(study.swelling_phi, 0.45, 0.5, V1_WATER)
     tight = call(study.swelling_phi, 0.45, 50.0, V1_WATER)
     assert tight > loose
+
+
+# B1-B3 (bioink)
+R22, L22 = 0.205e-3, 12.7e-3
+
+
+def test_b1_newtonian_centreline_is_twice_mean():
+    from biophys import bioink as bk
+
+    q = bk.flow_rate(1e5, 1.0, 1.0, R22, L22)
+    u0 = call(study.powerlaw_velocity, 0.0, 1e5, 1.0, 1.0, R22, L22)
+    assert u0 == pytest.approx(2 * bk.mean_velocity(q, R22), rel=1e-9)
+
+
+def test_b1_profile_integrates_to_flow_rate():
+    import numpy as np
+
+    from biophys import bioink as bk
+
+    r = np.linspace(0, R22, 4001)
+    u = [call(study.powerlaw_velocity, x, 1.2e5, 15.0, 0.4, R22, L22) for x in r]
+    q = np.trapezoid(2 * np.pi * r * np.array(u), r)
+    assert q == pytest.approx(bk.flow_rate(1.2e5, 15.0, 0.4, R22, L22), rel=1e-4)
+
+
+def test_b2_newtonian_half_wall_stress():
+    from biophys import bioink as bk
+
+    tw = bk.wall_shear_stress(1e5, R22, L22)
+    frac = call(study.flow_fraction_above_stress, 0.5 * tw, 1e5, 1.0, 1.0, R22, L22)
+    assert frac == pytest.approx(0.5625, rel=1e-6)
+
+
+def test_b2_limits():
+    from biophys import bioink as bk
+
+    tw = bk.wall_shear_stress(1e5, R22, L22)
+    assert call(study.flow_fraction_above_stress, 0.0, 1e5, 10.0, 0.4, R22, L22) == pytest.approx(1.0)
+    assert call(study.flow_fraction_above_stress, tw, 1e5, 10.0, 0.4, R22, L22) == pytest.approx(0.0, abs=1e-12)
+
+
+def test_b3_gel_front():
+    assert call(study.gel_front_depth, 300.0, 1e-9, 420.0, 100.0) == pytest.approx(1.587e-3, rel=1e-3)

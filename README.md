@@ -7,7 +7,7 @@ humidity-sensor calibration. Fabian Alvarez-Primo.
 | Project | State | Write-up |
 |---|---|---|
 | Hydrogel network physics (rubber elasticity, thermoelasticity, degradation kinetics) | first pass done | [ANALYSIS_hydrogel.md](ANALYSIS_hydrogel.md) |
-| Bioink extrusion and gelation | next | |
+| Bioink extrusion and gelation | extrusion done; gelation next | [ANALYSIS_bioink.md](ANALYSIS_bioink.md) |
 | CNT percolation and field alignment | planned | |
 | Oxygen limit in tissue constructs | planned | |
 | Micrograph toolkit | planned | |
@@ -23,6 +23,7 @@ python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 python scripts/fetch_data.py          # download and verify
 python scripts/hydrogel_analysis.py   # numbers -> docs/hydrogel_results.json, figures -> docs/figures/
+python scripts/bioink_analysis.py     # numbers -> docs/bioink_results.json
 pytest -q
 ```
 
