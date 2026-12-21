@@ -9,9 +9,9 @@ humidity-sensor calibration. Fabian Alvarez-Primo.
 | Hydrogel network physics (rubber elasticity, thermoelasticity, tensile modulus, degradation kinetics) | first pass done | [ANALYSIS_hydrogel.md](ANALYSIS_hydrogel.md) |
 | Bioink extrusion and gelation | extrusion done; gelation next | [ANALYSIS_bioink.md](ANALYSIS_bioink.md) |
 | CNT percolation and field alignment | first pass done | [ANALYSIS_cnt.md](ANALYSIS_cnt.md) |
-| Oxygen limit in tissue constructs | planned | |
-| Micrograph toolkit | planned | |
-| Humidity sensor calibration (ESP32) | planned | |
+| Oxygen limit in tissue constructs | first pass done | [ANALYSIS_oxygen.md](ANALYSIS_oxygen.md) |
+| Micrograph toolkit (pore segmentation, SEM electron range) | first pass done | [ANALYSIS_micrograph.md](ANALYSIS_micrograph.md) |
+| Humidity sensor calibration (ESP32) | first pass done | [ANALYSIS_humidity.md](ANALYSIS_humidity.md) |
 
 ## Data
 
@@ -26,6 +26,9 @@ python scripts/hydrogel_analysis.py   # numbers -> docs/hydrogel_results.json, f
 python scripts/bioink_analysis.py     # numbers -> docs/bioink_results.json
 python scripts/tensile_analysis.py    # numbers -> docs/tensile_results.json
 python scripts/cnt_analysis.py        # numbers -> docs/cnt_results.json (about 30 s)
+python scripts/oxygen_analysis.py     # numbers -> docs/oxygen_results.json
+python scripts/humidity_analysis.py   # numbers -> docs/humidity_results.json
+python scripts/micrograph_analysis.py # needs SEM frames in data/sem/ (from Drive; see data/sem_manifest.json)
 pytest -q
 ```
 
