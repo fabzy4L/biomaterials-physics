@@ -87,3 +87,30 @@ def secant_modulus(strain: np.ndarray, stress_kpa: np.ndarray, e1: float = 0.05,
 def shear_modulus(E: float) -> float:
     """G = E / 3 for an incompressible isotropic solid (Poisson ratio 0.5); Treloar 1975."""
     return E / 3.0
+
+
+def spline_fit(strain: np.ndarray, stress_kpa: np.ndarray, n_bins: int = 200):
+    """Smoothing spline of stress on strain, smoothing chosen by generalised cross-validation.
+
+    Source: Craven & Wahba, Numer. Math. 31:377 (1979) for GCV; scipy.interpolate.make_smoothing_spline
+    (cubic, penalised second derivative). The raw points (thousands, closely spaced, repeated
+    displacement values possible) are first averaged into n_bins equal-width strain bins so the
+    abscissae are strictly increasing. Input should run from zero strain to the peak only.
+    Returns the spline (callable, with .derivative()).
+    """
+    from scipy.interpolate import make_smoothing_spline
+
+    edges = np.linspace(strain.min(), strain.max(), n_bins + 1)
+    idx = np.clip(np.digitize(strain, edges) - 1, 0, n_bins - 1)
+    xs, ys = [], []
+    for b in range(n_bins):
+        m = idx == b
+        if m.any():
+            xs.append(strain[m].mean())
+            ys.append(stress_kpa[m].mean())
+    return make_smoothing_spline(np.array(xs), np.array(ys), lam=None)
+
+
+def spline_modulus(spline, lo: float = 0.02, hi: float = 0.08) -> float:
+    """Mean slope [kPa] of the spline over [lo, hi]: (S(hi) - S(lo)) / (hi - lo)."""
+    return float((spline(hi) - spline(lo)) / (hi - lo))

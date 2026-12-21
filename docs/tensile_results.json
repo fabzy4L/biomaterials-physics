@@ -4,6 +4,7 @@
     "gauge_length": "L0 = displacement at maximum load / reported nominal strain at peak",
     "force_zero": "median of first 100 points subtracted",
     "smoothing": "centred rolling median, 51 points",
+    "spline": "smoothing spline (GCV), raw zeroed stress to peak in 200 strain bins; E = mean slope 0.02-0.08",
     "E_fit": "least-squares line with intercept, stress vs strain, strain 0.02-0.08",
     "secant": "(stress(0.10) - stress(0.05)) / 0.05 on smoothed stress",
     "G": "E/3, incompressible",
@@ -38,13 +39,18 @@
       "E_fit_r2": 0.5957684323944619,
       "E_fit_points": 2054,
       "E_secant_0.05_0.10_kPa": 210.97962916027365,
+      "E_spline_kPa": 170.01703151847613,
+      "G_from_spline_kPa": 56.672343839492044,
       "G_from_E_kPa": 61.778054655556225,
       "G_from_secant_kPa": 70.32654305342454,
       "nu_affine_E_mol_m3": 24.92098649465703,
       "nu_phantom_E_mol_m3": 49.84197298931406,
       "nu_affine_secant_mol_m3": 28.369407865333002,
       "nu_phantom_secant_mol_m3": 56.738815730666005,
+      "nu_affine_spline_mol_m3": 22.86136595460954,
+      "nu_phantom_spline_mol_m3": 45.72273190921908,
       "G_over_Grheo_E": 16.3434007025281,
+      "G_over_Grheo_spline": 14.992683555421175,
       "G_over_Grheo_secant": 18.60490556968903
     },
     {
@@ -71,13 +77,18 @@
       "E_fit_r2": 0.34018303257905946,
       "E_fit_points": 684,
       "E_secant_0.05_0.10_kPa": 266.03043894666524,
+      "E_spline_kPa": 173.63311166200924,
+      "G_from_spline_kPa": 57.877703887336416,
       "G_from_E_kPa": 25.009343170199212,
       "G_from_secant_kPa": 88.67681298222175,
       "nu_affine_E_mol_m3": 10.088655378673739,
       "nu_phantom_E_mol_m3": 20.177310757347477,
       "nu_affine_secant_mol_m3": 35.77182336090958,
       "nu_phantom_secant_mol_m3": 71.54364672181916,
+      "nu_affine_spline_mol_m3": 23.347602720092205,
+      "nu_phantom_spline_mol_m3": 46.69520544018441,
       "G_over_Grheo_E": 6.616228351904553,
+      "G_over_Grheo_spline": 15.311561874956723,
       "G_over_Grheo_secant": 23.459474333921097
     },
     {
@@ -104,13 +115,18 @@
       "E_fit_r2": 0.5040581121827881,
       "E_fit_points": 685,
       "E_secant_0.05_0.10_kPa": 151.02522579125315,
+      "E_spline_kPa": 151.3707545448537,
+      "G_from_spline_kPa": 50.4569181816179,
       "G_from_E_kPa": 46.47952611120811,
       "G_from_secant_kPa": 50.34174193041772,
       "nu_affine_E_mol_m3": 18.74962960477906,
       "nu_phantom_E_mol_m3": 37.49925920955812,
       "nu_affine_secant_mol_m3": 20.307629914219312,
       "nu_phantom_secant_mol_m3": 40.615259828438624,
+      "nu_affine_spline_mol_m3": 20.354091490529353,
+      "nu_phantom_spline_mol_m3": 40.708182981058705,
       "G_over_Grheo_E": 12.296170928891033,
+      "G_over_Grheo_spline": 13.34839105333807,
       "G_over_Grheo_secant": 13.317921145613152
     },
     {
@@ -137,13 +153,18 @@
       "E_fit_r2": 0.5094791319769927,
       "E_fit_points": 684,
       "E_secant_0.05_0.10_kPa": 104.49794611813739,
+      "E_spline_kPa": 78.61502603042221,
+      "G_from_spline_kPa": 26.205008676807406,
       "G_from_E_kPa": 34.927846259254025,
       "G_from_secant_kPa": 34.832648706045795,
       "nu_affine_E_mol_m3": 14.0897344496755,
       "nu_phantom_E_mol_m3": 28.179468899351,
       "nu_affine_secant_mol_m3": 14.051332189341244,
       "nu_phantom_secant_mol_m3": 28.102664378682487,
+      "nu_affine_spline_mol_m3": 10.570981410279044,
+      "nu_phantom_spline_mol_m3": 21.14196282055809,
       "G_over_Grheo_E": 9.24017096805662,
+      "G_over_Grheo_spline": 6.932541977991377,
       "G_over_Grheo_secant": 9.214986430170844
     },
     {
@@ -170,13 +191,18 @@
       "E_fit_r2": 0.5139530173708895,
       "E_fit_points": 685,
       "E_secant_0.05_0.10_kPa": 127.09738877475583,
+      "E_spline_kPa": 82.41133815672468,
+      "G_from_spline_kPa": 27.47044605224156,
       "G_from_E_kPa": 40.393308546476696,
       "G_from_secant_kPa": 42.36579625825194,
       "nu_affine_E_mol_m3": 16.294477098280147,
       "nu_phantom_E_mol_m3": 32.588954196560294,
       "nu_affine_secant_mol_m3": 17.09016967714329,
       "nu_phantom_secant_mol_m3": 34.18033935428658,
+      "nu_affine_spline_mol_m3": 11.081453096687067,
+      "nu_phantom_spline_mol_m3": 22.162906193374134,
       "G_over_Grheo_E": 10.686060462030873,
+      "G_over_Grheo_spline": 7.267313770434275,
       "G_over_Grheo_secant": 11.207882608003159
     },
     {
@@ -203,13 +229,18 @@
       "E_fit_r2": 0.41830998997734514,
       "E_fit_points": 685,
       "E_secant_0.05_0.10_kPa": 89.61047387763962,
+      "E_spline_kPa": 115.33599830025452,
+      "G_from_spline_kPa": 38.445332766751505,
       "G_from_E_kPa": 34.53720271865389,
       "G_from_secant_kPa": 29.870157959213206,
       "nu_affine_E_mol_m3": 13.932150620696104,
       "nu_phantom_E_mol_m3": 27.86430124139221,
       "nu_affine_secant_mol_m3": 12.049485974351164,
       "nu_phantom_secant_mol_m3": 24.098971948702328,
+      "nu_affine_spline_mol_m3": 15.508672521410316,
+      "nu_phantom_spline_mol_m3": 31.017345042820633,
       "G_over_Grheo_E": 9.136826116046002,
+      "G_over_Grheo_spline": 10.170722954167065,
       "G_over_Grheo_secant": 7.902158190268043
     }
   ],
@@ -269,6 +300,31 @@
         "mean": 18.46076701640776,
         "sd": 5.072312806770327,
         "n": 3
+      },
+      "E_spline_kPa": {
+        "mean": 165.00696590844635,
+        "sd": 11.946911909173174,
+        "n": 3
+      },
+      "G_from_spline_kPa": {
+        "mean": 55.002321969482125,
+        "sd": 3.9823039697243905,
+        "n": 3
+      },
+      "nu_affine_spline_mol_m3": {
+        "mean": 22.1876867217437,
+        "sd": 1.6064433236114355,
+        "n": 3
+      },
+      "nu_phantom_spline_mol_m3": {
+        "mean": 44.3753734434874,
+        "sd": 3.212886647222871,
+        "n": 3
+      },
+      "G_over_Grheo_spline": {
+        "mean": 14.550878827905322,
+        "sd": 1.0535195687101557,
+        "n": 3
       }
     },
     "2": {
@@ -325,6 +381,31 @@
       "G_over_Grheo_secant": {
         "mean": 9.441675742814015,
         "sd": 1.664480253668549,
+        "n": 3
+      },
+      "E_spline_kPa": {
+        "mean": 92.12078749580047,
+        "sd": 20.194368174357614,
+        "n": 3
+      },
+      "G_from_spline_kPa": {
+        "mean": 30.706929165266825,
+        "sd": 6.731456058119204,
+        "n": 3
+      },
+      "nu_affine_spline_mol_m3": {
+        "mean": 12.387035676125477,
+        "sd": 2.7154387824136235,
+        "n": 3
+      },
+      "nu_phantom_spline_mol_m3": {
+        "mean": 24.774071352250953,
+        "sd": 5.430877564827247,
+        "n": 3
+      },
+      "G_over_Grheo_spline": {
+        "mean": 8.123526234197572,
+        "sd": 1.7808084809839164,
         "n": 3
       }
     }

@@ -66,3 +66,13 @@ def test_gauge_length_near_19_mm():
         i = np.argmax(m["force_N"])
         L0 = gauge_length(m["disp_mm"][i], m["report"]["Nominal Strain at Peak"])
         assert 18.0 < L0 < 20.0
+
+
+def test_spline_slope_recovers_line_with_noise():
+    from biophys.tensile import spline_fit, spline_modulus
+
+    rng = np.random.default_rng(1)
+    eps = np.linspace(0, 0.3, 5000)
+    sigma = 100.0 * eps + rng.normal(0, 10.0, eps.size)   # kPa; true slope 100
+    E = spline_modulus(spline_fit(eps, sigma))
+    assert E == pytest.approx(100.0, rel=0.1)

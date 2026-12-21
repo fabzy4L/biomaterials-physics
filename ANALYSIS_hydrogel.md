@@ -37,7 +37,10 @@ force signal has an offset and noise of about ±0.1 to 0.4 N against peak loads 
 I subtract the median of the first 100 points and apply a centred rolling median over 51 points.
 E is the least-squares slope (with intercept) of stress against strain from 0.02 to 0.08; the
 secant modulus is the slope between strain 0.05 and 0.10, the points the MTS method was set to
-use. G = E/3 for an incompressible gel, and chain density follows from G as above (25 °C assumed).
+use. In 2020 I smoothed these curves with polynomial fits for the same reason, so I add a second
+estimate: a cubic smoothing spline fitted to the zeroed, unsmoothed stress up to the peak (averaged
+into 200 strain bins first), with the smoothing chosen by generalised cross-validation, and E as
+its mean slope from 0.02 to 0.08. G = E/3 for an incompressible gel, and chain density follows from G as above (25 °C assumed).
 I compare with the rheometer G′ of the Control group (3.78 kPa). The tensile specimens' additive
 is not recorded in the files.
 
@@ -65,14 +68,14 @@ inside them.
 
 ### Tensile modulus
 
-| Specimen | Group | L₀ (mm) | UTS reported (kPa) | UTS recomputed (kPa) | E, 0.02–0.08 (kPa) | R² of fit | Secant 0.05–0.10 (kPa) |
-|---|---|---|---|---|---|---|---|
-| 1A | 1 week | 19.02 | 66 | 66.0 | 185 | 0.60 | 211 |
-| 1B | 1 week | 19.00 | 78.6 | 78.5 | 75 | 0.34 | 266 |
-| 1C | 1 week | 19.05 | 70.5 | 70.5 | 139 | 0.50 | 151 |
-| 2A | 3 weeks | 19.02 | 48.8 | 48.8 | 105 | 0.51 | 105 |
-| 2B | 3 weeks | 19.03 | 39.1 | 39.2 | 121 | 0.51 | 127 |
-| 2C | 3 weeks | 19.02 | 22.1 | 22.1 | 104 | 0.42 | 90 |
+| Specimen | Group | L₀ (mm) | UTS reported (kPa) | UTS recomputed (kPa) | E, linear fit (kPa) | R² of fit | E, spline (kPa) | Secant 0.05–0.10 (kPa) |
+|---|---|---|---|---|---|---|---|---|
+| 1A | 1 week | 19.02 | 66 | 66.0 | 185 | 0.60 | 170 | 211 |
+| 1B | 1 week | 19.00 | 78.6 | 78.5 | 75 | 0.34 | 174 | 266 |
+| 1C | 1 week | 19.05 | 70.5 | 70.5 | 139 | 0.50 | 151 | 151 |
+| 2A | 3 weeks | 19.02 | 48.8 | 48.8 | 105 | 0.51 | 79 | 105 |
+| 2B | 3 weeks | 19.03 | 39.1 | 39.2 | 121 | 0.51 | 82 | 127 |
+| 2C | 3 weeks | 19.02 | 22.1 | 22.1 | 104 | 0.42 | 115 | 90 |
 
 The gauge length comes out at 19.02 mm (SD 0.01 mm over six specimens), the same for every
 specimen, which supports the method. Maximum load over the cross-section reproduces the reported
@@ -81,16 +84,19 @@ in the MTS file (3.8 × 3.34 mm for 2A, 3.46 × 2.97 mm for 2C).
 My 2020 notebook lists 3.6 × 3.05 mm for both; I use the file values here, since they reproduce
 the reported strengths.
 
-| Group | E (kPa, mean ± SD) | Secant (kPa) | G = E/3 (kPa) | ν affine (mol/m³) | ν phantom (mol/m³) | G / G′ rheometer |
-|---|---|---|---|---|---|---|
-| 1 week | 133 ± 55 | 209 ± 58 | 44 ± 18 | 17.9 ± 7.5 | 35.8 ± 14.9 | 11.8 ± 4.9 |
-| 3 weeks | 110 ± 10 | 107 ± 19 | 36.6 ± 3.3 | 14.8 ± 1.3 | 29.5 ± 2.6 | 9.7 ± 0.9 |
+| Group | E linear (kPa, mean ± SD) | E spline (kPa) | Secant (kPa) | G = E/3, linear (kPa) | ν affine (mol/m³) | ν phantom (mol/m³) | G / G′ rheometer |
+|---|---|---|---|---|---|---|---|
+| 1 week | 133 ± 55 | 165 ± 12 | 209 ± 58 | 44 ± 18 | 17.9 ± 7.5 | 35.8 ± 14.9 | 11.8 ± 4.9 |
+| 3 weeks | 110 ± 10 | 92 ± 20 | 107 ± 19 | 36.6 ± 3.3 | 14.8 ± 1.3 | 29.5 ± 2.6 | 9.7 ± 0.9 |
 
-Chain densities from the tensile modulus are 10 to 12 times those from the rheometer
-(1.5 mol/m³ affine for the Control group). The fits are poor: R² is 0.34 to 0.60 because the
+Chain densities from the linear-fit modulus are 10 to 12 times those from the rheometer
+(1.5 mol/m³ affine for the Control group). With the spline modulus, G is 55 ± 4 kPa at one week
+and 31 ± 7 kPa at three weeks, ν (affine) is 22 ± 2 and 12 ± 3 mol/m³, and G/G′ is 14.6 ± 1.1 and
+8.1 ± 1.8, so the ratio stays between 8 and 15 whichever estimate is used. The spline puts the
+two groups further apart (165 against 92 kPa) than the linear fit does, but with n = 3 and a
+three-week SD of 20 kPa I do not read a trend into it. The linear fits are poor: R² is 0.34 to 0.60 because the
 fit window of 0.02 to 0.08 strain spans only 0.4 to 1.5 mm of displacement, where the noise is
-comparable to the signal ([figure](docs/figures/tensile_stress_strain.png)). The one-week and
-three-week groups overlap given the spread (n = 3), so I do not read a trend into the means. The
+comparable to the signal ([figure](docs/figures/tensile_stress_strain.png)). The spline smooths over the noise but cannot add information the curves lack. The
 ratio to G′ is a ratio of a large-strain, low-rate measurement to a small-strain oscillatory one on
 gels that may differ in additive and age, and I report it without adjusting either number.
 
