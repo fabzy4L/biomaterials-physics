@@ -8,7 +8,7 @@ These are estimates from models and one small Monte Carlo run, not measurements 
 
 In 2020 I built an electromagnetic field generator to align carbon nanotubes while an alginate gel
 cured, with the aim of forming conducting networks. The idea follows Cherukuri's Teslaphoresis work, where
-a field both moves and orients nanotubes. The generator was built and used, but I never put a number on how
+a field both moves and orients nanotubes. The generator was built and reached about 1 T in pulses, but I never made gels with it that were measured, and I never put a number on how
 strong the orientation force should be, or on how close the 25 ppm single-walled nanotube (SWCNT) loading is to
 a conducting network. This note does both with simple physics. The 2019 paper reported the gels'
 conductivity with a conductivity meter (Alvarez-Primo et al. 2019, doi:10.3390/ijms20194802); the I-V sweeps
@@ -109,8 +109,9 @@ row in the sheet.
 My fitted conductances are 0.23 to 0.72 of the values in the sheet, and the sheet's order of the gels
 (SDS > Control > PF108 > CTAB) is the same as mine. The curves are not straight lines (R^2 0.93 to 0.98 for the gels),
 so the slope depends on the voltage window: the slope at |V| <= 1 V is 0.4 to 0.7 of the full-range slope, and the current at
-5 V divided by 5 V (e.g. 3.6e-4 S for Control) is also below the sheet's value. I do not know which window
-or method produced the sheet values, and I did not change anything to match them. The Si blank has R^2 of 0.66 and sits
+5 V divided by 5 V (e.g. 3.6e-4 S for Control) is also below the sheet's value. The sheet values
+were calculated by the electrical instrument itself and its method was not recorded, so I compare only the ordering
+and did not change anything to match them. The Si blank has R^2 of 0.66 and sits
 at the instrument floor, so its ratio means little.
 
 ### Alignment
@@ -172,8 +173,9 @@ and are not modelled here.
   I do not know which. Measured lengths and diameters came from 11 objects each.
 - Percolation here is for hard rods with no waviness, no tunnelling and no bundling; real tubes in alginate are wavy and
   clustered, which usually moves the threshold in either direction.
-- The I-V sheet shows non-linear curves; a single conductance depends on the window. My fits do not reproduce the sheet's
-  values (0.23 to 0.72 of them), and I did not find why.
+- The I-V sheet shows non-linear curves; a single conductance depends on the window. The sheet's
+  resistance and conductance came from the instrument's own calculation, whose method was not recorded; my fits give
+  0.23 to 0.72 of those values, so only the ordering of the gels is compared.
 - The rotational diffusion formula ignores the end correction (tens of percent at aspect ratio ~30), and alginate is
   not Newtonian at these concentrations. The alignment times are order-of-magnitude.
 - chi_water = -9.035e-6 was not checked against a primary source.
