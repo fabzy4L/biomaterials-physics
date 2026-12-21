@@ -93,3 +93,14 @@ def test_c2_excluded_volume():
 
     assert call(study.excluded_volume, 0.0, 1.0) == pytest.approx(4 * math.pi / 3, rel=1e-9)
     assert call(study.excluded_volume, 33.0, 1.0) == pytest.approx(1922.13, rel=1e-4)
+
+
+# O1, W1
+def test_o1_critical_thickness():
+    assert call(study.critical_thickness, 2e-9, 0.2, 1e-2) == pytest.approx(2.828e-4, rel=1e-3)
+    assert call(study.critical_thickness, 2e-9, 0.2, 1e-2, faces=2) == pytest.approx(5.657e-4, rel=1e-3)
+
+
+def test_w1_ideal_saturated_nacl():
+    # 6.15 mol/kg NaCl, two ions: x_water = 55.508 / (55.508 + 12.30)
+    assert call(study.ideal_water_activity, 6.15, 2) == pytest.approx(0.8186, rel=1e-3)

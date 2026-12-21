@@ -52,3 +52,17 @@ def excluded_volume(L: float, D: float) -> float:
     """Orientation-averaged excluded volume [same units cubed] of two spherocylinders, cylinder
     length L and diameter D, randomly oriented."""
     raise NotImplementedError
+
+
+# Oxygen and humidity units (STUDY.md O1, W1)
+def critical_thickness(D: float, C0: float, consumption: float, faces: int = 1) -> float:
+    """Thickness [m] at which O2 just reaches zero at the far side of a slab, for zero-order
+    uptake consumption [mol/m^3/s], diffusivity D [m^2/s], surface concentration C0 [mol/m^3];
+    faces = 1 (open on one side) or 2 (open on both)."""
+    raise NotImplementedError
+
+
+def ideal_water_activity(molality: float, ions_per_formula: int) -> float:
+    """Raoult's-law water activity of an ideal solution of a salt at molality [mol/kg] that
+    dissociates into ions_per_formula ions."""
+    raise NotImplementedError

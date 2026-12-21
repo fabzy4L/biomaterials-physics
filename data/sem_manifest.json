@@ -1,0 +1,109 @@
+{
+  "source": "Google Drive of the data owner, read-only download 2026-12-21",
+  "drive_search_roots": [
+    "12TJSR4zDbRBuNmpMvoCEBGPJl1liSBGE",
+    "1Diem-bNn6ExTbByt0zCdww22QX8w3HO4",
+    "15B5NHp9ET8CS2CX1EO4IOHEVpMA6SuPY",
+    "1X-k3ctCphTmdh-VtFNG73Q_IVb2Jbukq",
+    "114To01JM1YEb_4kjyIlt8ms9vuLZIWgC"
+  ],
+  "notes": "PF108-n.tif are Hitachi S-4800 TIFFs (1280x960, 5.0 kV, secondary electron). The .tif copies are in Drive folder 15-3KrjJEfXAWX_e0aRC8vmp14BHW4m7c (a second copy of each is in 1EjFwYCvNniuupSW8zRWbTwxi9Sks0ABy); sidecars are in folder 1pmd-0k2qUmMftG6eeKKLsTqWrD6UW22V (under SEM, in the 114To... Dissertation Figures tree). Sample name field in the sidecars is '1'.",
+  "files": [
+    {
+      "title": "PF108-1.tif",
+      "drive_id": "1u0G5EFY-GTl9NH0j4dbzHYJRRDdeUivd",
+      "size": 1231838,
+      "sha256": "c5f75a7acb7b63005a6fadd8ccd1fe81b91a7f898672321de6d31fc016a729dd"
+    },
+    {
+      "title": "PF108-2.tif",
+      "drive_id": "1H0OWo5wNwfhG-lE3ykrp2zjR8Uq5O6d3",
+      "size": 1231838,
+      "sha256": "84aa9b942c009872a8279264fd313050b7557b0c925493979b3cc0dc9aa0ddf2"
+    },
+    {
+      "title": "PF108-3.tif",
+      "drive_id": "1fhr6_17Wg8FiPsQppKLokKFcy_IJiIWE",
+      "size": 1231838,
+      "sha256": "64d15d50db6c68dd4903e4575b5d7719b19401b63a6f6c1a9e46fbdae675b7ac"
+    },
+    {
+      "title": "PF108-4.tif",
+      "drive_id": "1-zaw-FCpWfa5uJS0-Sd6zXKBOaNQE_VQ",
+      "size": 1231838,
+      "sha256": "edce0bf416ae37c0eaff1f62a3427da37928948a91a50ddedd59a549ac41dd3e"
+    },
+    {
+      "title": "PF108-5.tif",
+      "drive_id": "12qKBmVizr-ngkEesqUshg4627dhayEED",
+      "size": 1231838,
+      "sha256": "6468fc0a8d4edc7b6b4b282f799671e0895fdbc3e640668471ed9533c2d092f8"
+    },
+    {
+      "title": "PF108-6.tif",
+      "drive_id": "1xbgQ9tJ1wjFLCIW9fg-tdcQv3iGGRKWw",
+      "size": 1231838,
+      "sha256": "44ec58aa52431a4d2b6dd3c0901e7c4580f1ba691edb81f583983c38b4a18d3f"
+    },
+    {
+      "title": "PF108-7.tif",
+      "drive_id": "1T3RbJCejf2wJqnCFH7Srh2D7gTAuLTz2",
+      "size": 1231838,
+      "sha256": "9773c0d5b52b2484e5dd2eac6a63b761543276920297843530a60c1a847bec8f"
+    },
+    {
+      "title": "PF108-8.tif",
+      "drive_id": "15fEtg3cvLZbIACQfobC6_xpch3Q1g4lg",
+      "size": 1231838,
+      "sha256": "9eeb9c0a36a23e76d696f9ce8dd93ac7e5abe3b041f9f1edae7c1cb2298fa1ea"
+    },
+    {
+      "title": "PF108-1.txt",
+      "drive_id": "1ynarCbSv5lHqKxBN513_7D1SEzTc2N_d",
+      "size": 831,
+      "sha256": "3ff30b0f9d170e43910b677365274885cfe9cacc0d10c71322b97c69195471f7"
+    },
+    {
+      "title": "PF108-2.txt",
+      "drive_id": "1xinuAoj4kwoCOwRjZs9lVOJFYzSM7euy",
+      "size": 831,
+      "sha256": "0187eea88f0edad959fd46eb19a307e83a6276d0e677db736bf28cebb9302e60"
+    },
+    {
+      "title": "PF108-3.txt",
+      "drive_id": "1xAXpxEWNBAijt4ohjdYr_VrAqtmkJ4wP",
+      "size": 831,
+      "sha256": "9548db5e01b77cb9ccc66ab5cf059bf866ba99da6cbf8b93518544cf4fe3b006"
+    },
+    {
+      "title": "PF108-4.txt",
+      "drive_id": "1xeRQs5qO9aCpBH2eLxX4cpylXvpnJ3SS",
+      "size": 833,
+      "sha256": "5237c73df6a424efd761c6ddd2a57e735f6b7e9a947dd1bf7713f603eb21713c"
+    },
+    {
+      "title": "PF108-5.txt",
+      "drive_id": "1xdVcwJtSeqMhLL-fucJQ7hY4fcn9qEb0",
+      "size": 833,
+      "sha256": "334442a0155ab6a53bfd2d085e9dd0cc56325176300a5f20284a393b40e47eec"
+    },
+    {
+      "title": "PF108-6.txt",
+      "drive_id": "1zbDN7ikM-LRi9w3oDVyCyA2FUf5vDNKH",
+      "size": 833,
+      "sha256": "3f10a577d7459324fdea97707091b302f1f41aad8a35cce6db27d715b5a9a978"
+    },
+    {
+      "title": "PF108-7.txt",
+      "drive_id": "1xgDc_UosM00SY8dLwm8H6GJcOVxZtJcs",
+      "size": 833,
+      "sha256": "6ed8e5a92d9f3d32c925e32ae9e0bf9009c30d5468ded75317977982149365b4"
+    },
+    {
+      "title": "PF108-8.txt",
+      "drive_id": "1zgeLf-4W3dpfgDnRjEqkFB8GskXtvHMC",
+      "size": 833,
+      "sha256": "07cc0ee17942665f9b8e3ab3ba59d71d2b4a882a17982b252a664f8362ec7081"
+    }
+  ]
+}

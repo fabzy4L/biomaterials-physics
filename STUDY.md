@@ -97,6 +97,28 @@ The data is mine, so every unit ends by turning the result on my own measurement
 - Check: L = 0 gives a sphere of radius D; L/D = 33 gives 1,922 D³.
 - My data: compare φ_c for my measured aspect ratio with the 25 ppm in my gels.
 
+## O1 Oxygen: the critical thickness
+
+- Paper: steady diffusion with zero-order consumption in a slab, open on one face. Integrate
+  twice, apply the boundary conditions, and find the thickness at which O2 just reaches zero
+  at the closed face. Then the slab open on both faces. Then say what changes with
+  Michaelis–Menten uptake and why zero order is the conservative case.
+- Code: `critical_thickness(D, C0, consumption, faces)`.
+- Check: D = 2e-9 m²/s, C0 = 0.2 mol/m³, uptake 1e-2 mol/m³/s gives 0.283 mm (one face) and
+  0.566 mm (two faces).
+- My data: compare with the numerical solver in `ANALYSIS_oxygen.md` at my cell densities.
+
+## W1 Why a saturated salt fixes the humidity
+
+- Paper: at equilibrium the vapour above a solution has the water's chemical potential.
+  Show RH = 100·a_w, then Raoult's law for an ideal solution, a_w = x_water, with the salt
+  counted as its ions. Why is the RH constant over a saturated solution as long as solid is
+  present (phase rule)?
+- Code: `ideal_water_activity(molality, ions_per_formula)`.
+- Check: saturated NaCl (6.15 mol/kg) gives 0.8186.
+- My data: the measured value for saturated NaCl is about 75.3 % RH, not 81.9 %. Explain the
+  gap (osmotic coefficient, activity coefficients), and what it means for my sensor calibration.
+
 ## Later units
 
 A regular-solution phase diagram and a small molecular-dynamics code.
