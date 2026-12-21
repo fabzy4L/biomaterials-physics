@@ -1,0 +1,32 @@
+# biomaterials-physics
+
+Physics models run on my own biomaterials data: the SWCNT–alginate hydrogels from my PhD, and
+later bioink extrusion, oxygen limits in tissue constructs, field alignment of nanotubes and a
+humidity-sensor calibration. Fabian Alvarez-Primo.
+
+| Project | State | Write-up |
+|---|---|---|
+| Hydrogel network physics (rubber elasticity, thermoelasticity, degradation kinetics) | first pass done | [ANALYSIS_hydrogel.md](ANALYSIS_hydrogel.md) |
+| Bioink extrusion and gelation | next | |
+| CNT percolation and field alignment | planned | |
+| Oxygen limit in tissue constructs | planned | |
+| Micrograph toolkit | planned | |
+| Humidity sensor calibration (ESP32) | planned | |
+
+## Data
+
+Raw data stays in [DATA_ANALYTICS](https://github.com/fabzy4L/DATA_ANALYTICS) and is fetched at a
+pinned commit, with checksums, into `data/raw/` (git-ignored): see `data/sources.py`.
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -e ".[dev]"
+python scripts/fetch_data.py          # download and verify
+python scripts/hydrogel_analysis.py   # numbers -> docs/hydrogel_results.json, figures -> docs/figures/
+pytest -q
+```
+
+## Study track
+
+[STUDY.md](STUDY.md): the derivations behind each model, worked by me, with checks in
+`tests/test_study.py`.

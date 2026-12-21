@@ -1,0 +1,21 @@
+{
+  "repo": "fabzy4L/DATA_ANALYTICS",
+  "commit": "bab3b541c1c590ecf5eb3da5232f88a4b1f322f6",
+  "sha256": {
+    "rheology_freq_sweeps.csv": "9e30035ff490ecdaa4cd51a1410bb08ce150a260255ffd2b90b23b107e0589f7",
+    "dma_25-60C_2Cmin.csv": "c5ab994d77309e348e3e82bea4c3fb7715bc365ae96460cec98844e824747c98",
+    "dma_25-60C_5Cmin.csv": "b8c4eefa941fecf071ce5e5a059572bc076842aa37b1c3828261fae418958bc7",
+    "dma_25-100C_5Cmin.csv": "b931aba4f26672b47e1fb7a69c9b8b7f3acc7a9a81fe0c58e9c55e9ca9041d85",
+    "dma_specimen_dimensions.csv": "5754d75f025eb1bd2a11539cec0946c615ff57c1725f900e3b04cf1a686a580d",
+    "longitudinal_stability.csv": "99192116a5e51fbaded854127c7fd268ed1cab04b23761a1d4ca349d63cad874",
+    "cnt_length.csv": "38783d6a4e0ad7f94fbe33c8232a6111c0db403d7d36d92b1468a2ef1269b72c",
+    "cnt_diameter.csv": "0608ce4bce81793bd91e13317c858e5ed765c682e9771b4d2d2c09daa6e3866b",
+    "tensile_1A.csv": "354f3a92446ff1f245283a856d2fb93a71cfb9e611df10130e259c0ab6db1e18",
+    "tensile_1B.csv": "44875534536831a3897abe08029a819884bdddb6dc614c8ebbeb8706b30e872b",
+    "tensile_1C.csv": "18dacaa9ca5a9d982c42ef3460ddcc3f43f1fb16af77a26d3a8048d39f91e157",
+    "tensile_2A.csv": "cd5fd2bd1d1f7e1170efd12b4cb136fb65250b6aae3c503fb8c8d9958cfaeda1",
+    "tensile_2B.csv": "5234f1db90877ddabc82b1c649af1992fae16455ab070c1558650afbd5ef47a2",
+    "tensile_2C.csv": "6d356f325b90c6b324473d0a3076aea76469bd39b4b7312113dceba7e7a3ff3b",
+    "hydrogel_IV.xlsx": "f774324bd74f6766dd551b6f9b8d775537452fddf4d066c968457e58a56dffd0"
+  }
+}
